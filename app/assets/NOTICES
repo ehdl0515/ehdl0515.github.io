@@ -2131,6 +2131,10 @@ go_router
 google_sign_in_android
 google_sign_in_ios
 google_sign_in_web
+in_app_purchase
+in_app_purchase_android
+in_app_purchase_platform_interface
+in_app_purchase_storekit
 listen
 local_auth
 local_auth_android
