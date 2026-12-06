@@ -13,3 +13,4 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;display:b
 th,td{border-top:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
 th{font-weight:600;white-space:nowrap}
 nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
+.app-icon{display:block;border-radius:22px;margin-top:32px}
