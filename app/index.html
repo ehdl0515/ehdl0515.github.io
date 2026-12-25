@@ -5,6 +5,8 @@
   <base href="/app/">
 
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-R2CVLAIov8Zlp7sVX2A0Io9/Yvadw65TbW9szQ/DibU=' 'sha256-4jzg1/GOObGPf1J7AkUz3aIzaCJG03tD4T21nfeprek='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' blob: data: https://surbfmgqemogrftiaavh.supabase.co wss://surbfmgqemogrftiaavh.supabase.co https://api.frankfurter.dev https://open.er-api.com https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="부부·가족이 함께 쓰는 가계부">
   <!-- viewport-fit=cover: the app draws under the iPhone status bar and home
        indicator and keeps clear of them itself (SafeArea), as the apps do. -->
@@ -49,6 +51,17 @@
   </style>
 </head>
 <body>
+  <!-- Never inside another site's frame, where a page laid over it could make
+       people press our buttons without knowing (a <meta> policy can't say so,
+       and GitHub Pages can't send headers). -->
+  <script>
+    if (window.top !== window.self) {
+      document.documentElement.style.display = 'none';
+      try { window.top.location = window.self.location.href; } catch (e) {}
+      throw new Error('framed');
+    }
+  </script>
+
   <div id="splash"><img src="icons/Icon-192.png" alt=""></div>
 
   <!-- Shown in iPhone Safari until the app is added to the home screen. -->
