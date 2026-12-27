@@ -5,7 +5,7 @@
   <base href="/app/">
 
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-R2CVLAIov8Zlp7sVX2A0Io9/Yvadw65TbW9szQ/DibU=' 'sha256-4jzg1/GOObGPf1J7AkUz3aIzaCJG03tD4T21nfeprek='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' blob: data: https://surbfmgqemogrftiaavh.supabase.co wss://surbfmgqemogrftiaavh.supabase.co https://api.frankfurter.dev https://open.er-api.com https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-R2CVLAIov8Zlp7sVX2A0Io9/Yvadw65TbW9szQ/DibU=' 'sha256-CsCRdW3cSTUC0MqYEx4RZSR0FOHu6pqGwxjnBSrOPE0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' blob: data: https://surbfmgqemogrftiaavh.supabase.co wss://surbfmgqemogrftiaavh.supabase.co https://api.frankfurter.dev https://open.er-api.com https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="부부·가족이 함께 쓰는 가계부">
   <!-- viewport-fit=cover: the app draws under the iPhone status bar and home
@@ -43,6 +43,45 @@
       font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       box-shadow: 0 6px 24px rgba(0, 0, 0, .25); word-break: keep-all;
     }
+    #install-guide {
+      position: fixed; inset: 0; z-index: 20; display: none; overflow-y: auto;
+      touch-action: pan-y; background: #FFFFFF; color: #09090B;
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      word-break: keep-all;
+    }
+    #install-guide > div {
+      min-height: 100%; max-width: 480px; margin: 0 auto; box-sizing: border-box;
+      display: flex; flex-direction: column;
+      padding: calc(48px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));
+    }
+    #install-guide img { width: 64px; height: 64px; border-radius: 15px; }
+    #install-guide h1 { outline: 0; font-size: 24px; line-height: 1.35; margin: 20px 0 8px; }
+    #install-guide p { margin: 0; color: #52525B; }
+    #install-guide ol { margin: 28px 0; padding: 0; list-style: none; counter-reset: s; }
+    #install-guide li {
+      position: relative; counter-increment: s; padding: 0 0 20px 40px;
+    }
+    #install-guide li::before {
+      content: counter(s); position: absolute; left: 0; top: 0;
+      width: 26px; height: 26px; border-radius: 13px; text-align: center;
+      background: #09090B; color: #FFFFFF; font-size: 14px; line-height: 26px;
+      font-weight: 700;
+    }
+    #install-guide svg { width: 20px; height: 20px; vertical-align: -4px; }
+    #install-guide .grow { flex: 1; }
+    #install-guide a.main, #install-guide button {
+      display: block; box-sizing: border-box; width: 100%; min-height: 52px;
+      padding: 14px; border: 0; border-radius: 14px; text-align: center;
+      font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+    }
+    #install-guide a.main { background: #09090B; color: #FFFFFF; margin: 28px 0 0; }
+    #install-guide button { background: none; color: #52525B; }
+    #install-guide [hidden] { display: none; }
+    @media (prefers-color-scheme: dark) {
+      #install-guide { background: #09090B; color: #FAFAFA; }
+      #install-guide p, #install-guide button { color: #A1A1AA; }
+      #install-guide li::before, #install-guide a.main { background: #FAFAFA; color: #09090B; }
+    }
     #install-hint a { color: #EF5F98; }
     #install-hint button {
       flex: none; border: 0; background: none; color: #FFFFFF;
@@ -64,7 +103,30 @@
 
   <div id="splash"><img src="icons/Icon-192.png" alt=""></div>
 
-  <!-- Shown in iPhone Safari until the app is added to the home screen. -->
+  <!-- iPhone browsers, before signing in. Safari and the home screen app keep
+       separate sign-ins, so adding the app has to come first. -->
+  <div id="install-guide" role="dialog" aria-modal="true" aria-labelledby="install-title">
+    <div>
+      <img src="icons/Icon-192.png" alt="">
+      <h1 id="install-title" tabindex="-1">홈 화면에 추가한 뒤 로그인해 주세요</h1>
+      <p>Safari와 홈 화면 앱은 로그인을 따로 기억해요. 여기서 먼저 로그인하면 앱에서 한 번 더 해야 해요.</p>
+      <div id="install-inapp" hidden>
+        <p style="margin-top:20px">지금 보는 화면에서는 홈 화면에 추가할 수 없어요. <span id="install-inapp-how">메뉴에서 Safari로 열어 주세요.</span></p>
+        <a class="main" id="install-open" hidden>Safari로 열기</a>
+      </div>
+      <ol id="install-steps">
+        <li>화면 아래나 <b>···</b> 메뉴에서 <b>공유</b>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>를 눌러 주세요.</li>
+        <li>목록을 내려 <b>홈 화면에 추가</b>를 누르고 <b>추가</b>를 눌러 주세요.</li>
+        <li>홈 화면에 생긴 <b>함께머니</b> 아이콘으로 열고 로그인해 주세요.</li>
+      </ol>
+      <div class="grow"></div>
+      <button type="button" id="install-skip">브라우저에서 계속하기</button>
+    </div>
+  </div>
+
+  <!-- For people already signed in in an iPhone browser. It would cover the
+       sign-in buttons before that. -->
   <div id="install-hint" role="note">
     <div>
       Safari의 <b>공유</b> 버튼 › <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있어요.
@@ -75,17 +137,50 @@
 
   <script>
     (function () {
+      function get(store, key) {
+        try { return window[store].getItem(key); } catch (e) { return null; }
+      }
+      function put(store, key) {
+        try { window[store].setItem(key, '1'); } catch (e) {}
+      }
       var hint = document.getElementById('install-hint');
-      var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      var guide = document.getElementById('install-guide');
+      var agent = navigator.userAgent;
+      var ios = /iPhone|iPad|iPod/.test(agent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       var standalone = window.navigator.standalone === true ||
         window.matchMedia('(display-mode: standalone)').matches;
-      var closed = false;
-      try { closed = localStorage.getItem('install_hint_closed') === '1'; } catch (e) {}
-      if (ios && !standalone && !closed) hint.style.display = 'flex';
+      // tool/build_web.sh fills in the project. Another app on this site
+      // keeps its own sign-in in the same storage.
+      var signedIn = get('localStorage', 'sb-surbfmgqemogrftiaavh-auth-token') !== null;
+      // Coming back from Google sign-in.
+      var returning = /[?&#](code|error|access_token)=/.test(location.search + location.hash);
+
+      if (ios && !standalone) {
+        if (!signedIn && !returning && get('sessionStorage', 'hamkke_install_skipped') === null) {
+          if (/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(agent)) {
+            document.getElementById('install-inapp').hidden = false;
+            document.getElementById('install-steps').hidden = true;
+            if (/KAKAOTALK/i.test(agent)) {
+              var open = document.getElementById('install-open');
+              open.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+              open.hidden = false;
+              document.getElementById('install-inapp-how').textContent = 'Safari로 열어 주세요.';
+            }
+          }
+          guide.style.display = 'block';
+          document.getElementById('install-title').focus();
+        } else if (signedIn && get('localStorage', 'install_hint_closed') !== '1') {
+          hint.style.display = 'flex';
+        }
+      }
+      document.getElementById('install-skip').addEventListener('click', function () {
+        guide.style.display = 'none';
+        put('sessionStorage', 'hamkke_install_skipped');
+      });
       hint.querySelector('button').addEventListener('click', function () {
         hint.style.display = 'none';
-        try { localStorage.setItem('install_hint_closed', '1'); } catch (e) {}
+        put('localStorage', 'install_hint_closed');
       });
       window.addEventListener('flutter-first-frame', function () {
         var s = document.getElementById('splash');

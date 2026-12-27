@@ -1,0 +1,93 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.png"><title>함께머니 가계부 초대</title><meta name="description" content="초대 코드로 가계부에 들어와 함께 기록해요">
+<meta property="og:title" content="함께머니 가계부 초대"><meta property="og:description" content="초대 코드로 가계부에 들어와 함께 기록해요"><meta property="og:image" content="https://ehdl0515.github.io/icon-192.png">
+<style>[hidden]{display:none!important}.btn{display:inline-block;margin:12px 0 4px;padding:14px 22px;border:0;border-radius:14px;background:var(--fg);color:var(--bg);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}ol.steps{padding-left:22px}ol.steps li{margin:14px 0}.box{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0}.code{display:flex;align-items:center;justify-content:space-between;gap:12px}.code strong{font-size:28px;letter-spacing:4px}.code .btn{margin:0;padding:10px 18px}.link{padding:0;border:0;background:none;color:var(--fg);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}</style></head><body><main>
+<header><a href="./">함께머니</a></header>
+<h1>가계부에 초대받았어요</h1>
+<p>함께머니는 부부·가족이 함께 쓰는 가계부예요. 한 사람이 기록하면 모두의 화면에 바로 나타나요.</p>
+<div class="box" id="code-box" hidden>
+<p class="muted">초대 코드</p>
+<div class="code"><strong id="code"></strong><button class="btn" type="button" id="copy">복사</button></div>
+<p class="muted" id="copied" role="status">48시간 안에 한 번만 쓸 수 있어요.</p>
+</div>
+<p id="no-code">초대 코드 6자리는 받은 초대 글에 있어요.</p>
+<section id="android">
+<h2>안드로이드</h2>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=com.hamkkemoney.app">Play 스토어에서 받기</a></p>
+<ol class="steps">
+<li>앱을 설치하고 로그인해 주세요.</li>
+<li><strong>초대 코드로 참여하기</strong>를 누르고 초대 코드를 넣어 주세요.</li>
+</ol>
+<p class="muted">스토어에서 앱이 안 보이면 <a href="app/">웹에서 열기</a>로 먼저 쓸 수 있어요. 같은 계정으로 로그인하면 나중에 앱에서도 이어져요.</p>
+</section>
+<section id="iphone">
+<h2>아이폰</h2>
+<div class="box" id="inapp" hidden>
+<p id="inapp-how">지금 보는 화면에서는 홈 화면에 추가할 수 없어요. 메뉴에서 Safari로 열어 주세요.</p>
+<p id="inapp-open" hidden><a class="btn" id="external">Safari로 열기</a></p>
+</div>
+<div id="iphone-steps">
+<p><a class="btn" href="app/">함께머니 열기</a></p>
+<ol class="steps">
+<li><strong>함께머니 열기</strong>를 누르고, <strong>공유</strong> 버튼에서 <strong>홈 화면에 추가</strong>를 눌러 주세요.</li>
+<li>홈 화면에 생긴 <strong>함께머니</strong> 아이콘으로 열고 로그인해 주세요. Safari와 홈 화면 앱은 로그인을 따로 기억해요.</li>
+<li><strong>초대 코드로 참여하기</strong>를 누르고 초대 코드를 넣어 주세요.</li>
+</ol>
+<p class="muted"><a href="iphone.html">아이폰에서 쓰기</a>에 더 자세히 적어 두었어요.</p>
+</div>
+</section>
+<section id="desktop">
+<h2>컴퓨터</h2>
+<p><a class="btn" href="app/">웹에서 열기</a></p>
+<p>로그인한 뒤 <strong>초대 코드로 참여하기</strong>를 누르고 초대 코드를 넣어 주세요.</p>
+</section>
+<p id="others" hidden><button class="link" type="button" id="show-all">다른 기기에서 쓰는 방법 보기</button></p>
+<h2>이미 함께머니를 쓰고 있다면</h2>
+<p>홈 화면 위쪽의 가계부 이름을 누르고 <strong>초대 코드로 참여하기</strong>를 골라 주세요.</p>
+<nav><a href="./">함께머니</a><a href="iphone.html">아이폰에서 쓰기</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a></nav></main>
+<script>
+(function () {
+  function el(id) { return document.getElementById(id); }
+  // 코드는 # 뒤에 있어서 서버로 보내지지 않아요.
+  var code = location.hash.slice(1).toUpperCase();
+  function show() {
+    var ok = /^[A-HJ-NP-Z2-9]{6}$/.test(code);
+    el('code-box').hidden = !ok;
+    el('no-code').hidden = ok;
+    if (ok) el('code').textContent = code;
+  }
+  show();
+  window.addEventListener('hashchange', function () {
+    code = location.hash.slice(1).toUpperCase();
+    show();
+  });
+  el('copy').addEventListener('click', function () {
+    function done(ok) {
+      el('copied').textContent = ok ? '복사했어요. 앱에서 붙여 넣어 주세요.' : '복사하지 못했어요. 코드를 직접 적어 주세요.';
+    }
+    if (!navigator.clipboard) return done(false);
+    navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); });
+  });
+
+  var agent = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(agent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var mine = ios ? 'iphone' : /Android/.test(agent) ? 'android' : 'desktop';
+  if (mine !== 'desktop') {
+    ['android', 'iphone', 'desktop'].forEach(function (id) { el(id).hidden = id !== mine; });
+    el('others').hidden = false;
+    el('show-all').addEventListener('click', function () {
+      ['android', 'iphone', 'desktop'].forEach(function (id) { el(id).hidden = false; });
+      el('others').hidden = true;
+    });
+  }
+  // 대화 앱 안의 브라우저에는 "홈 화면에 추가"가 없어요.
+  if (ios && /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(agent)) {
+    el('inapp').hidden = false;
+    el('iphone-steps').hidden = true;
+    if (/KAKAOTALK/i.test(agent)) {
+      el('external').href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+      el('inapp-open').hidden = false;
+      el('inapp-how').textContent = '카카오톡 안에서는 홈 화면에 추가할 수 없어요. Safari로 열어 주세요.';
+    }
+  }
+})();
+</script></body></html>
