@@ -21,14 +21,16 @@
 <section id="iphone">
 <h2>아이폰</h2>
 <div class="box" id="inapp" hidden>
-<p id="inapp-how">지금 보는 화면에서는 홈 화면에 추가할 수 없어요. 메뉴에서 Safari로 열어 주세요.</p>
-<p id="inapp-open" hidden><a class="btn" id="external">Safari로 열기</a></p>
+<p>지금 화면에서는 함께머니를 홈 화면에 추가할 수 없어요. 브라우저에서 열어 주세요.</p>
+<p id="inapp-open" hidden><a class="btn" id="external">브라우저로 열기</a></p>
+<p class="muted"><span id="failed" hidden>열리지 않으면 </span>주소를 복사해 Safari나 Chrome 주소창에 붙여 넣어 주세요.</p>
+<p><button class="link" type="button" id="copy-url">주소 복사</button></p>
 </div>
 <div id="iphone-steps">
 <p><a class="btn" href="app/">함께머니 열기</a></p>
 <ol class="steps">
 <li><strong>함께머니 열기</strong>를 누르고, <strong>공유</strong> 버튼에서 <strong>홈 화면에 추가</strong>를 눌러 주세요.</li>
-<li>홈 화면에 생긴 <strong>함께머니</strong> 아이콘으로 열고 로그인해 주세요. Safari와 홈 화면 앱은 로그인을 따로 기억해요.</li>
+<li>홈 화면에 생긴 <strong>함께머니</strong> 아이콘으로 열고 로그인해 주세요. 브라우저와 홈 화면 앱은 로그인을 따로 기억해요.</li>
 <li><strong>초대 코드로 참여하기</strong>를 누르고 초대 코드를 넣어 주세요.</li>
 </ol>
 <p class="muted"><a href="iphone.html">아이폰에서 쓰기</a>에 더 자세히 적어 두었어요.</p>
@@ -79,14 +81,22 @@
     });
   }
   // 대화 앱 안의 브라우저에는 "홈 화면에 추가"가 없어요.
-  if (ios && /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(agent)) {
+  if (ios && (!/Safari\//.test(agent) || /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|DaumApps|\bLine\//i.test(agent))) {
     el('inapp').hidden = false;
     el('iphone-steps').hidden = true;
-    if (/KAKAOTALK/i.test(agent)) {
-      el('external').href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+    var outside = /KAKAOTALK/i.test(agent)
+      ? 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href)
+      : /\bLine\//i.test(agent) ? location.origin + location.pathname + '?openExternalBrowser=1' + location.hash : null;
+    if (outside) {
+      el('external').href = outside;
       el('inapp-open').hidden = false;
-      el('inapp-how').textContent = '카카오톡 안에서는 홈 화면에 추가할 수 없어요. Safari로 열어 주세요.';
+      el('failed').hidden = false;
     }
+    el('copy-url').addEventListener('click', function () {
+      function done(ok) { el('copy-url').textContent = ok ? '복사했어요' : '복사하지 못했어요. 주소: ' + location.href; }
+      if (!navigator.clipboard) return done(false);
+      navigator.clipboard.writeText(location.href).then(function () { done(true); }, function () { done(false); });
+    });
   }
 })();
 </script></body></html>
