@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>나란히</title>
-    <meta name="description" content="같은 날짜를 다섯 해 동안, 가족이나 친구와 함께 쓰는 일기" />
-    <meta property="og:title" content="나란히 - 5년 일기" />
-    <meta property="og:description" content="같은 날짜를 다섯 해 동안, 가족이나 친구와 함께 쓰는 일기" />
+    <meta name="description" content="같은 날짜를 5년 동안, 가족이나 친구와 함께 쓰는 일기" />
+    <meta property="og:title" content="나란히 - 함께 쓰는 5년 일기" />
+    <meta property="og:description" content="같은 날짜를 5년 동안, 가족이나 친구와 함께 쓰는 일기" />
     <meta name="theme-color" content="#F4F4F5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -15,6 +15,23 @@
     <link rel="manifest" href="/naranhi/app/manifest.json" />
     <link rel="apple-touch-icon" href="/naranhi/app/apple-touch-icon.png" />
     <link rel="stylesheet" href="/naranhi/app/fonts/fonts.css" />
+    <script>
+      // Light or dark as chosen in Settings (src/lib/themeMode.ts calls this too), before anything is drawn.
+      window.naranhiTheme = function (mode) {
+        var forced = mode === 'light' || mode === 'dark';
+        if (forced) document.documentElement.setAttribute('data-theme', mode);
+        else document.documentElement.removeAttribute('data-theme');
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+          var dark = forced ? mode === 'dark' : m.media.indexOf('dark') > 0;
+          m.content = dark ? '#161616' : '#F4F4F5';
+        });
+      };
+      try {
+        window.naranhiTheme(localStorage.getItem('naranhi-theme-mode'));
+      } catch (e) {
+        // storage is off: the phone's setting
+      }
+    </script>
     <script>
       // GitHub Pages only serves this file at the app root. The site's 404.html sends deeper
       // addresses back here as ?path=..., and invite links arrive as ?invite=CODE.
@@ -42,6 +59,16 @@
           background: #161616;
         }
       }
+      html[data-theme='light'],
+      html[data-theme='light'] body {
+        background: #f4f4f5;
+        color-scheme: light;
+      }
+      html[data-theme='dark'],
+      html[data-theme='dark'] body {
+        background: #161616;
+        color-scheme: dark;
+      }
       body {
         margin: 0;
         overflow: hidden;
@@ -56,6 +83,6 @@
   <body>
     <noscript>나란히를 쓰려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
     <div id="root"></div>
-  <script src="/naranhi/app/_expo/static/js/web/entry-e9ba099afb96dbc8c3ddfe7b98aad9a3.js" defer></script>
+  <script src="/naranhi/app/_expo/static/js/web/entry-982f13ddc1166328368b3be6b75ed0bc.js" defer></script>
 </body>
 </html>
