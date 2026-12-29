@@ -7,6 +7,9 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-R2CVLAIov8Zlp7sVX2A0Io9/Yvadw65TbW9szQ/DibU=' 'sha256-ZQ0wX0yqJ7mzFvYaroXT1uCdHLMPYS6O2j8zsxyZkc4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' blob: data: https://surbfmgqemogrftiaavh.supabase.co wss://surbfmgqemogrftiaavh.supabase.co https://api.frankfurter.dev https://open.er-api.com https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Filled in by tool/build_web.sh; the running app compares it with its
+       own to notice a newer version (lib/features/update/web_update.dart). -->
+  <meta name="hamkke-build" content="b20261229094448">
   <meta name="description" content="부부·가족이 함께 쓰는 가계부">
   <!-- viewport-fit=cover: the app draws under the iPhone status bar and home
        indicator and keeps clear of them itself (SafeArea), as the apps do. -->
@@ -207,6 +210,6 @@
       });
     })();
   </script>
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="flutter_bootstrap.js?v=b20261229094448" async></script>
 </body>
 </html>
